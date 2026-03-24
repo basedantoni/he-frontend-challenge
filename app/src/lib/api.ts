@@ -5,7 +5,7 @@ import type {
   DeleteConfigurationResponse,
   PowerHistory,
   Telemetry,
-} from "./api.types";
+} from "@/lib/api.types";
 
 const BASE_URL = "http://localhost:8000";
 
