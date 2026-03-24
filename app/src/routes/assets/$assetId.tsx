@@ -10,9 +10,9 @@ import {
 } from "@/components/ui/card";
 
 import { powerQueries } from "@/lib/queries";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Settings } from "lucide-react";
 
 export const Route = createFileRoute("/assets/$assetId")({
   component: RouteComponent,
@@ -30,10 +30,18 @@ function RouteComponent() {
 
   return (
     <div className="container mx-auto flex flex-col gap-8 max-w-5xl px-4 py-2">
-      <Button variant="ghost" className="self-start" onClick={() => router.history.back()}>
-        <ArrowLeft className="mr-2 h-4 w-4" />
-        Back
-      </Button>
+      <div className="flex items-center gap-3">
+        <Button variant="ghost" className="self-start" onClick={() => router.history.back()}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back
+        </Button>
+        <Link to="/assets/$assetId/configure" params={{ assetId }}>
+          <Button variant="outline">
+            <Settings className="mr-2 h-4 w-4" />
+            Configure
+          </Button>
+        </Link>
+      </div>
       <Card>
         <CardHeader>
           <CardTitle>Power History - {power.asset_name}</CardTitle>
