@@ -7,7 +7,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import AssetStatusBadge from "@/components/asset-status-badge";
+import { ChartArea } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import type { Asset } from "@/lib/api.types";
+import { Button } from "./ui/button";
 
 interface AssetsTableProps {
   assets: Asset[];
@@ -27,7 +30,8 @@ export default function AssetsTable({
           <TableHead className="w-[100px]">Name</TableHead>
           <TableHead>Type</TableHead>
           <TableHead>Location</TableHead>
-          <TableHead className="text-right">Status</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Power Details</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -41,8 +45,24 @@ export default function AssetsTable({
             <TableCell className="font-medium">{asset.name}</TableCell>
             <TableCell className="capitalize">{asset.type}</TableCell>
             <TableCell>{asset.location}</TableCell>
-            <TableCell className="text-right">
+            <TableCell>
               <AssetStatusBadge status={asset.status} />
+            </TableCell>
+            <TableCell className="text-right">
+              <Link
+                to="/assets/$assetId"
+                params={{ assetId: asset.id }}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex justify-end w-full"
+              >
+                <Button
+                  className="px-6 cursor-pointer"
+                  variant="outline"
+                  size="icon"
+                >
+                  <ChartArea size={16} />
+                </Button>
+              </Link>
             </TableCell>
           </TableRow>
         ))}

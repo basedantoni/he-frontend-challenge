@@ -1,4 +1,4 @@
-import { telemetryQueries } from "@/lib/queries";
+import { assetQueries, telemetryQueries } from "@/lib/queries";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import type { Telemetry } from "@/lib/api.types";
@@ -27,6 +27,7 @@ export default function TelemetryLogPanel({ assetId }: TelemetryLogPanelProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const { data } = useQuery(telemetryQueries.getByAssetId(assetId));
+  const { data: assetData } = useQuery(assetQueries.getById(assetId));
 
   // Reset when new asset is selected
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function TelemetryLogPanel({ assetId }: TelemetryLogPanelProps) {
     <div className="font-mono text-sm rounded-lg overflow-hidden border border-border">
       <div className="px-4 py-2 border-b border-border flex items-center justify-between">
         <span className="font-sans text-xs uppercase tracking-wider">
-          Telemetry Log
+          Telemetry Log - <span>{assetData?.name}</span>
         </span>
         <span className="text-xs">{log.length} readings</span>
       </div>
