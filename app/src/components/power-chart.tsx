@@ -92,7 +92,11 @@ export default function PowerChart({ powerHistory }: PowerAreaChartProps) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(v) => `${v} kW`}
+          tickFormatter={(v) => `${Math.round(v)} kW`}
+          domain={[
+            (dataMin: number) => Math.min(dataMin * 1.1, -5),
+            (dataMax: number) => Math.max(dataMax * 1.1, 5),
+          ]}
         />
         {/* Right axis: efficiency */}
         <YAxis
@@ -108,8 +112,10 @@ export default function PowerChart({ powerHistory }: PowerAreaChartProps) {
         <ReferenceLine
           yAxisId="power"
           y={0}
-          stroke="hsl(var(--border))"
+          stroke="hsl(var(--foreground))"
+          strokeWidth={1.5}
           strokeDasharray="3 3"
+          label={{ value: "0 kW", position: "insideTopRight", fontSize: 11 }}
         />
         <ChartTooltip
           content={
